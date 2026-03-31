@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Royal Oils - Smell Like a Royal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body,
+        body * {
+            transition: background-color 0.3s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #fef9f0;
+            color: #2c1810;
+            line-height: 1.5;
+        }
+
+        /* الوضع المظلم */
+        body.dark-mode {
+            background: #121212;
+            color: #f5e6d3;
+        }
+
+        body.dark-mode .products { background: #1e1e2e; }
+        body.dark-mode .product-card { background: #2a2a3a; border-color: #3a3a4a; }
+        body.dark-mode .product-card .product-title { color: #e8c468; }
+        body.dark-mode .product-desc { color: #aaa; }
+        body.dark-mode .cart-sidebar { background: #1e1e2e; }
+        body.dark-mode .cart-item { background: #2a2a3a; }
+        body.dark-mode .cart-item-info h4 { color: #e8c468; }
+        body.dark-mode .cart-header h2 { color: #e8c468; }
+        body.dark-mode .cart-total { color: #e8c468; }
+        body.dark-mode .lang-menu { background: #2a2a3a; }
+        body.dark-mode .lang-option { color: #f5e6d3; }
+        body.dark-mode .lang-option:hover { background: #3a3a4a; }
+        body.dark-mode header { background: linear-gradient(135deg, #0a0a1a 0%, #0f0f1f 100%); }
+        body.dark-mode .hero { background: linear-gradient(135deg, #0a0a1a 0%, #12121a 100%); }
+        body.dark-mode .section-title { color: #e8c468; }
+
+        /* اتجاه للغات الغربية */
+        body.english, body.espanol, body.deutsch, body.francais {
+            direction: ltr;
+            text-align: left;
+        }
+
+        /* ========== الهيدر ========== */
+        header {
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 100%);
+            padding: 0.7rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .logo h1 {
+            color: #d4af37;
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .logo p {
+            color: #e8c468;
+            font-size: 0.65rem;
+            font-style: italic;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .dark-mode-btn {
+            background: transparent;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        /* قائمة اللغة */
+        .lang-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .lang-btn {
+            background: #d4af37;
+            color: #0a0a1a;
+            border: none;
+            padding: 0.35rem 0.6rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .lang-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            min-width: 130px;
+            z-index: 1000;
+            overflow: hidden;
+            margin-top: 6px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.2s ease;
+        }
+
+        body:not(.english):not(.espanol):not(.deutsch):not(.francais) .lang-menu {
+            left: auto;
+            right: 0;
+        }
+
+        .lang-menu.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .lang-option {
+            padding: 6px 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+
+        .lang-option:hover { background: #f0e0c0; }
+        .lang-option.active { background: #d4af37; color: white; }
+        .lang-option img.flag-icon { width: 16px; height: 11px; border-radius: 2px; }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #f5e6d3;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: #f5e6d3;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background: #d4af37;
+            color: #0a0a1a;
+            border-radius: 50%;
+            padding: 0.1rem 0.3rem;
+            font-size: 0.55rem;
+            font-weight: bold;
+        }
+
+        body.english .cart-count,
+        body.espanol .cart-count,
+        body.deutsch .cart-count,
+        body.francais .cart-count {
+            right: auto;
+            left: -8px;
+        }
+
+        /* ========== الهيرو ========== */
+        .hero {
+            background: linear-gradient(135deg, #0f0f1f 0%, #1e1e2e 100%);
+            padding: 2.5rem 5%;
+            text-align: center;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        .hero-content h1 {
+            font-size: 2.2rem;
+            color: #d4af37;
+            letter-spacing: 3px;
+        }
+
+        .hero-content .tagline {
+            font-size: 1rem;
+            color: #e8c468;
+            font-style: italic;
+        }
+
+        .hero-content p {
+            font-size: 0.85rem;
+            color: #ccc;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        /* ========== المنتجات ========== */
+        .products {
+            padding: 2.5rem 5%;
+            background: #fffaf5;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.6rem;
+            margin-bottom: 2rem;
+            color: #2c1810;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 2px;
+            background: #d4af37;
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #f0e0c0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+            border-color: #d4af37;
+        }
+
+        /* ========== تحسين الصور - ثابتة في كل الزوم ========== */
+        .product-img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+            background: #f5f0e8;
+            /* منع أي تكبير أو تصغير للصورة */
+            transform: scale(1);
+            transition: transform 0.3s ease;
+        }
+
+        /* تأثير hover خفيف */
+        .product-card:hover .product-img {
+            transform: scale(1.02);
+        }
+
+        /* ضمان عدم تشويه الصور في أي zoom */
+        @media screen and (min-resolution: 2dppx) {
+            .product-img {
+                image-rendering: auto;
+            }
+        }
+
+        .product-info {
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 0.2rem;
+        }
+
+        .product-price {
+            color: #d4af37;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 0.3rem 0;
+        }
+
+        .product-desc {
+            color: #666;
+            font-size: 0.75rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .add-to-cart {
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 100%);
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            padding: 0.5rem;
+            border-radius: 40px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .add-to-cart:hover {
+            background: #d4af37;
+            color: #0a0a1a;
+        }
+
+        /* ========== سلة التسوق ========== */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 320px;
+            height: 100%;
+            background: white;
+            box-shadow: -2px 0 25px rgba(0,0,0,0.2);
+            z-index: 2000;
+            transition: left 0.3s ease;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        body.english .cart-sidebar,
+        body.espanol .cart-sidebar,
+        body.deutsch .cart-sidebar,
+        body.francais .cart-sidebar {
+            left: auto;
+            right: -320px;
+            transition: right 0.3s ease;
+        }
+
+        body.english .cart-sidebar.active,
+        body.espanol .cart-sidebar.active,
+        body.deutsch .cart-sidebar.active,
+        body.francais .cart-sidebar.active {
+            right: 0;
+            left: auto;
+        }
+
+        .cart-sidebar.active {
+            left: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        .cart-header h2 {
+            font-size: 1rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .close-cart {
+            cursor: pointer;
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .cart-items {
+            margin-bottom: 0.8rem;
+            max-height: calc(100vh - 180px);
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.6rem;
+            padding: 0.5rem;
+            background: #f9f5f0;
+            border-radius: 10px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h4 {
+            font-size: 0.8rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .cart-item-info .item-price {
+            color: #d4af37;
+            font-weight: bold;
+            font-size: 0.7rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 2px;
+        }
+
+        .quantity-btn {
+            background: #d4af37;
+            color: #0a0a1a;
+            border: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .item-quantity {
+            font-weight: bold;
+            font-size: 0.75rem;
+            min-width: 22px;
+            text-align: center;
+        }
+
+        .remove-item {
+            color: #ff6b6b;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-left: 4px;
+        }
+
+        body.english .remove-item {
+            margin-left: 0;
+            margin-right: 4px;
+        }
+
+        .cart-total {
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 0.6rem 0;
+            padding-top: 0.6rem;
+            border-top: 1px solid #eee;
+        }
+
+        .checkout-btn {
+            background: linear-gradient(135deg, #d4af37 0%, #b8942e 100%);
+            width: 100%;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.8rem;
+            color: #0a0a1a;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            display: none;
+        }
+
+        .overlay.active { display: block; }
+
+        /* ========== الفوتر ========== */
+        footer {
+            background: #0a0a1a;
+            color: #f5e6d3;
+            padding: 1.5rem 5% 0.8rem;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .footer-section h3 {
+            color: #d4af37;
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .footer-section p {
+            font-size: 0.7rem;
+        }
+
+        .social-links a {
+            color: #f5e6d3;
+            margin-left: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        body.english .social-links a {
+            margin-left: 0;
+            margin-right: 0.5rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 0.8rem;
+            border-top: 1px solid #2a2a3a;
+            font-size: 0.6rem;
+            margin-top: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 1.8rem; }
+            .nav-links { display: none; }
+            .cart-sidebar { width: 280px; left: -280px; }
+            body.english .cart-sidebar { right: -280px; left: auto; }
+            .products-grid {
+                gap: 1rem;
+            }
+            .product-img {
+                aspect-ratio: 1 / 1;
+            }
+        }
+
+        /* ضمان ثبات حجم الصور في كل الزوم */
+        @media (min-resolution: 1.5dppx) {
+            .product-img {
+                image-rendering: crisp-edges;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .product-card { animation: fadeInUp 0.4s ease backwards; }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">
+            <h1>ROYAL OILS</h1>
+            <p>Smell Like a Royal</p>
+        </div>
+        <div class="nav-controls">
+            <ul class="nav-links">
+                <li><a href="#" id="navHome">الرئيسية</a></li>
+                <li><a href="#products" id="navProducts">منتجاتنا</a></li>
+                <li><a href="#" id="navAbout">عن العطور</a></li>
+                <li><a href="#" id="navContact">اتصل بنا</a></li>
+            </ul>
+            <button class="dark-mode-btn" id="darkModeBtn"><i class="fas fa-moon"></i></button>
+            <div class="lang-dropdown" id="langDropdown">
+                <button class="lang-btn" id="langBtn"><i class="fas fa-globe"></i><span id="currentLangText">العربية</span><i class="fas fa-chevron-down"></i></button>
+                <div class="lang-menu" id="langMenu">
+                    <div class="lang-option" data-lang="ar"><img class="flag-icon" src="https://flagcdn.com/w20/sa.png" alt="SA"> العربية</div>
+                    <div class="lang-option" data-lang="en"><img class="flag-icon" src="https://flagcdn.com/w20/gb.png" alt="UK"> English</div>
+                    <div class="lang-option" data-lang="es"><img class="flag-icon" src="https://flagcdn.com/w20/es.png" alt="ES"> Español</div>
+                    <div class="lang-option" data-lang="de"><img class="flag-icon" src="https://flagcdn.com/w20/de.png" alt="DE"> Deutsch</div>
+                    <div class="lang-option" data-lang="fr"><img class="flag-icon" src="https://flagcdn.com/w20/fr.png" alt="FR"> Français</div>
+                </div>
+            </div>
+            <div class="cart-icon" id="cartIcon"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></div>
+        </div>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>ROYAL OILS</h1>
+        <div class="tagline">Smell Like a Royal</div>
+        <p id="heroDesc">اكتشف مجموعة الزيوت العطرية الفاخرة المستوحاة من أفخم العطور العالمية</p>
+    </div>
+</section>
+
+<section id="products" class="products">
+    <h2 class="section-title" id="productsTitle">منتجاتنا المميزة</h2>
+    <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section"><h3>Royal Oils</h3><p id="footerDesc">نقدم لكم أجود أنواع الزيوت العطرية الفاخرة</p></div>
+        <div class="footer-section"><h3 id="quickLinksTitle">روابط سريعة</h3><p id="quickHome">الرئيسية</p><p id="quickProducts">المنتجات</p><p id="quickPrivacy">سياسة الخصوصية</p></div>
+        <div class="footer-section"><h3 id="contactTitle">تواصل معنا</h3><p><i class="fas fa-phone"></i> +20 123 456 7890</p><p><i class="fas fa-envelope"></i> info@royaloils.com</p><div class="social-links"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div>
+    </div>
+    <div class="copyright"><p id="copyright">© 2024 Royal Oils - Smell Like a Royal</p></div>
+</footer>
+
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header"><h2 id="cartTitle"><i class="fas fa-shopping-cart"></i> سلة التسوق</h2><i class="fas fa-times close-cart" id="closeCart"></i></div>
+    <div id="cartItemsList" class="cart-items"></div>
+    <div class="cart-total" id="cartTotal">الإجمالي: $0</div>
+    <button class="checkout-btn" id="checkoutBtn"><i class="fas fa-credit-card"></i> <span id="checkoutText">إتمام الشراء</span></button>
+</div>
+<div class="overlay" id="overlay"></div>
+
+<script>
+    const products = [
+        { id: 1, name: "JIMMY CHOO", subtitle: "Rollerball Oil", price: 15,
+          descAr: "زيت عطرى فاخر مستوحى من عطر Jimmy Choo، برائحة جذابة وأنيقة تدوم طويلاً.",
+          descEn: "A luxurious perfume oil inspired by Jimmy Choo, with an attractive and elegant scent.",
+          descEs: "Un aceite perfumado de lujo inspirado en Jimmy Choo, con una fragancia atractiva.",
+          descDe: "Ein luxuriöses Parfümöl, inspiriert von Jimmy Choo, mit einem attraktiven Duft.",
+          descFr: "Une huile parfumée de luxe inspirée de Jimmy Choo, avec un parfum attrayant.",
+          image: "https://i.postimg.cc/XvprG1Rj/451845DC-EDDB-42C2-B7AF-42CF8A3BF93D.jpg" },
+        { id: 2, name: "BLACK BUTTER", subtitle: "Rollerball Oil", price: 15,
+          descAr: "زيت عطرى غامض وفاخر بمزيج من الزبدة السوداء والعنبر.",
+          descEn: "A mysterious perfume oil with a blend of black butter and amber.",
+          descEs: "Aceite perfumado misterioso con mezcla de mantequilla negra y ámbar.",
+          descDe: "Ein mysteriöses Parfümöl mit einer Mischung aus schwarzer Butter und Amber.",
+          descFr: "Une huile parfumée mystérieuse avec un mélange de beurre noir et d'ambre.",
+          image: "https://i.postimg.cc/9frDRg6D/029F08CF-FF47-4F68-A093-7086C4A40566.jpg" },
+        { id: 3, name: "PINK NEKTAR", subtitle: "Rollerball Oil", price: 15,
+          descAr: "زيت عطرى منعش وأنثوي بنكهة الرحيق الوردي، يجمع بين الفواكه والزهور.",
+          descEn: "A fresh feminine perfume oil with pink nectar flavor.",
+          descEs: "Aceite perfumado fresco con sabor a néctar rosado.",
+          descDe: "Ein frisches Parfümöl mit Pink-Nektar-Geschmack.",
+          descFr: "Une huile parfumée fraîche au goût de nectar rose.",
+          image: "https://i.postimg.cc/LsnJYQch/9791E818-BAE0-44F9-8601-F0ABEC71865F.jpg" }
+    ];
+
+    const translations = {
+        ar: { home: "الرئيسية", productsNav: "منتجاتنا", about: "عن العطور", contact: "اتصل بنا", heroDesc: "اكتشف مجموعة الزيوت العطرية الفاخرة", productsTitle: "منتجاتنا المميزة", addToCart: "أضف للسلة", cartTitle: "سلة التسوق", emptyCart: "🛒 السلة فارغة", total: "الإجمالي", checkout: "إتمام الشراء", footerDesc: "نقدم لكم أجود أنواع الزيوت العطرية الفاخرة", quickLinks: "روابط سريعة", quickHome: "الرئيسية", quickProducts: "المنتجات", quickPrivacy: "سياسة الخصوصية", contactTitle: "تواصل معنا", copyright: "© 2024 Royal Oils - Smell Like a Royal | جميع الحقوق محفوظة", addedToCart: "✅ تم الإضافة", removedFromCart: "🗑️ تم الإزالة", emptyCartWarning: "⚠️ السلة فارغة!", confirmOrder: "💰 الإجمالي: ${{total}} USD\n✨ تأكيد الطلب؟", orderConfirmed: "🎉 تم تأكيد الطلب! شكراً 👑" },
+        en: { home: "Home", productsNav: "Products", about: "About", contact: "Contact", heroDesc: "Discover the finest luxury perfume oils", productsTitle: "Our Premium Products", addToCart: "Add", cartTitle: "Cart", emptyCart: "🛒 Cart empty", total: "Total", checkout: "Checkout", footerDesc: "Finest luxury perfume oils", quickLinks: "Quick Links", quickHome: "Home", quickProducts: "Products", quickPrivacy: "Privacy", contactTitle: "Contact", copyright: "© 2024 Royal Oils - All Rights Reserved", addedToCart: "✅ Added", removedFromCart: "🗑️ Removed", emptyCartWarning: "⚠️ Cart empty!", confirmOrder: "💰 Total: ${{total}} USD\n✨ Confirm?", orderConfirmed: "🎉 Order confirmed! Thank you 👑" },
+        es: { home: "Inicio", productsNav: "Productos", about: "Acerca", contact: "Contacto", heroDesc: "Descubre los mejores aceites perfumados", productsTitle: "Productos Premium", addToCart: "Añadir", cartTitle: "Carrito", emptyCart: "🛒 Vacío", total: "Total", checkout: "Pagar", footerDesc: "Los mejores aceites perfumados", quickLinks: "Enlaces", quickHome: "Inicio", quickProducts: "Productos", quickPrivacy: "Privacidad", contactTitle: "Contacto", copyright: "© 2024 Royal Oils - Todos los derechos", addedToCart: "✅ Añadido", removedFromCart: "🗑️ Eliminado", emptyCartWarning: "⚠️ Carrito vacío!", confirmOrder: "💰 Total: ${{total}} USD\n✨ ¿Confirmar?", orderConfirmed: "🎉 ¡Pedido confirmado! Gracias 👑" },
+        de: { home: "Start", productsNav: "Produkte", about: "Über", contact: "Kontakt", heroDesc: "Entdecken Sie die feinsten Luxus-Parfümöle", productsTitle: "Premium Produkte", addToCart: "Kaufen", cartTitle: "Warenkorb", emptyCart: "🛒 Leer", total: "Gesamt", checkout: "Kasse", footerDesc: "Beste Luxus-Parfümöle", quickLinks: "Links", quickHome: "Start", quickProducts: "Produkte", quickPrivacy: "Datenschutz", contactTitle: "Kontakt", copyright: "© 2024 Royal Oils - Alle Rechte", addedToCart: "✅ Hinzugefügt", removedFromCart: "🗑️ Entfernt", emptyCartWarning: "⚠️ Warenkorb leer!", confirmOrder: "💰 Gesamt: ${{total}} USD\n✨ Bestellen?", orderConfirmed: "🎉 Bestätigt! Danke 👑" },
+        fr: { home: "Accueil", productsNav: "Produits", about: "À propos", contact: "Contact", heroDesc: "Découvrez les meilleures huiles de parfum", productsTitle: "Produits Premium", addToCart: "Ajouter", cartTitle: "Panier", emptyCart: "🛒 Vide", total: "Total", checkout: "Payer", footerDesc: "Meilleures huiles de parfum", quickLinks: "Liens", quickHome: "Accueil", quickProducts: "Produits", quickPrivacy: "Confidentialité", contactTitle: "Contact", copyright: "© 2024 Royal Oils - Tous droits", addedToCart: "✅ Ajouté", removedFromCart: "🗑️ Retiré", emptyCartWarning: "⚠️ Panier vide!", confirmOrder: "💰 Total: ${{total}} USD\n✨ Confirmer?", orderConfirmed: "🎉 Commande confirmée! Merci 👑" }
+    };
+
+    let currentLang = localStorage.getItem('royalLang') || 'ar';
+    let cart = JSON.parse(localStorage.getItem('royalCart')) || [];
+    let darkMode = localStorage.getItem('darkMode') === 'true';
+    const body = document.body;
+
+    function applyDarkMode() {
+        if (darkMode) { body.classList.add('dark-mode'); darkModeBtn.innerHTML = '<i class="fas fa-sun"></i>'; }
+        else { body.classList.remove('dark-mode'); darkModeBtn.innerHTML = '<i class="fas fa-moon"></i>'; }
+        localStorage.setItem('darkMode', darkMode);
+    }
+
+    function applyLanguage() {
+        const t = translations[currentLang];
+        document.getElementById('navHome').innerText = t.home;
+        document.getElementById('navProducts').innerText = t.productsNav;
+        document.getElementById('navAbout').innerText = t.about;
+        document.getElementById('navContact').innerText = t.contact;
+        document.getElementById('heroDesc').innerText = t.heroDesc;
+        document.getElementById('productsTitle').innerText = t.productsTitle;
+        document.getElementById('footerDesc').innerText = t.footerDesc;
+        document.getElementById('quickLinksTitle').innerText = t.quickLinks;
+        document.getElementById('quickHome').innerText = t.quickHome;
+        document.getElementById('quickProducts').innerText = t.quickProducts;
+        document.getElementById('quickPrivacy').innerText = t.quickPrivacy;
+        document.getElementById('contactTitle').innerText = t.contactTitle;
+        document.getElementById('copyright').innerHTML = t.copyright;
+        document.getElementById('cartTitle').innerHTML = `<i class="fas fa-shopping-cart"></i> ${t.cartTitle}`;
+        document.getElementById('checkoutText').innerText = t.checkout;
+        document.getElementById('currentLangText').innerText = { ar: "العربية", en: "English", es: "Español", de: "Deutsch", fr: "Français" }[currentLang];
+        
+        const wasDark = body.classList.contains('dark-mode');
+        body.className = wasDark ? 'dark-mode' : '';
+        if(currentLang === 'ar') body.setAttribute('dir', 'rtl');
+        else { body.classList.add(currentLang === 'en' ? 'english' : (currentLang === 'es' ? 'espanol' : (currentLang === 'de' ? 'deutsch' : 'francais'))); body.setAttribute('dir', 'ltr'); }
+        
+        displayProducts(); updateCart();
+    }
+
+    function displayProducts() {
+        const t = translations[currentLang];
+        productsGrid.innerHTML = products.map(p => `<div class="product-card"><img class="product-img" src="${p.image}" alt="${p.name}"><div class="product-info"><h3 class="product-title">${p.name}</h3><div style="color:#888;font-size:0.7rem;">${p.subtitle}</div><div class="product-price">$${p.price} <small>USD</small></div><p class="product-desc">${p[`desc${currentLang === 'ar' ? 'Ar' : currentLang === 'en' ? 'En' : currentLang === 'es' ? 'Es' : currentLang === 'de' ? 'De' : 'Fr'}`]}</p><button class="add-to-cart" onclick="addToCart(${p.id})"><i class="fas fa-cart-plus"></i> ${t.addToCart}</button></div></div>`).join('');
+    }
+
+    window.addToCart = function(id) {
+        const p = products.find(p => p.id === id);
+        const existing = cart.find(i => i.id === id);
+        existing ? existing.quantity++ : cart.push({ ...p, quantity: 1 });
+        updateCart(); saveCart(); showNotification(translations[currentLang].addedToCart);
+    };
+    window.updateQuantity = function(id, change) {
+        const item = cart.find(i => i.id === id);
+        if(item) {
+            const newQ = item.quantity + change;
+            if(newQ <= 0) cart = cart.filter(i => i.id !== id);
+            else item.quantity = newQ;
+            updateCart(); saveCart();
+            if(newQ <= 0) showNotification(translations[currentLang].removedFromCart);
+        }
+    };
+    window.removeItem = function(id) {
+        cart = cart.filter(i => i.id !== id);
+        updateCart(); saveCart(); showNotification(translations[currentLang].removedFromCart);
+    };
+    function updateCart() {
+        const t = translations[currentLang];
+        const totalItems = cart.reduce((s, i) => s + i.quantity, 0);
+        cartCountSpan.innerText = totalItems;
+        if(!cart.length) { cartItemsList.innerHTML = `<p style="text-align:center;color:#999;padding:0.5rem;">${t.emptyCart}</p>`; cartTotalSpan.innerText = `${t.total}: $0`; return; }
+        cartItemsList.innerHTML = cart.map(i => `<div class="cart-item"><div class="cart-item-info"><h4>${i.name}</h4><div class="item-price">$${i.price}</div><div class="quantity-control"><button class="quantity-btn" onclick="updateQuantity(${i.id}, -1)">-</button><span class="item-quantity">${i.quantity}</span><button class="quantity-btn" onclick="updateQuantity(${i.id}, 1)">+</button></div></div><i class="fas fa-trash-alt remove-item" onclick="removeItem(${i.id})"></i></div>`).join('');
+        cartTotalSpan.innerText = `${t.total}: $${cart.reduce((s, i) => s + i.price * i.quantity, 0)}`;
+    }
+    function saveCart() { localStorage.setItem('royalCart', JSON.stringify(cart)); }
+    function showNotification(msg) {
+        const n = document.createElement('div');
+        n.style.cssText = `position:fixed;bottom:15px;${currentLang === 'ar' ? 'right:15px' : 'left:15px'};background:#4caf50;color:white;padding:0.4rem 0.8rem;border-radius:30px;z-index:3000;font-size:0.7rem;`;
+        n.innerText = msg;
+        document.body.appendChild(n);
+        setTimeout(() => n.remove(), 1500);
+    }
+    function toggleCart() { cartSidebar.classList.toggle('active'); overlay.classList.toggle('active'); }
+
+    const productsGrid = document.getElementById('productsGrid');
+    const cartSidebar = document.getElementById('cartSidebar');
+    const overlay = document.getElementById('overlay');
+    const cartIcon = document.getElementById('cartIcon');
+    const closeCart = document.getElementById('closeCart');
+    const cartItemsList = document.getElementById('cartItemsList');
+    const cartTotalSpan = document.getElementById('cartTotal');
+    const cartCountSpan = document.getElementById('cartCount');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const darkModeBtn = document.getElementById('darkModeBtn');
+    const langBtn = document.getElementById('langBtn');
+    const langMenu = document.getElementById('langMenu');
+    const langDropdown = document.getElementById('langDropdown');
+
+    darkModeBtn.addEventListener('click', () => { darkMode = !darkMode; applyDarkMode(); });
+    langBtn.addEventListener('click', (e) => { e.stopPropagation(); langMenu.classList.toggle('show'); });
+    document.addEventListener('click', (e) => { if (!langDropdown.contains(e.target)) langMenu.classList.remove('show'); });
+    document.querySelectorAll('.lang-option').forEach(opt => { opt.addEventListener('click', (e) => { e.stopPropagation(); currentLang = opt.dataset.lang; localStorage.setItem('royalLang', currentLang); applyLanguage(); langMenu.classList.remove('show'); }); });
+    cartIcon.addEventListener('click', toggleCart);
+    closeCart.addEventListener('click', toggleCart);
+    overlay.addEventListener('click', toggleCart);
+    checkoutBtn.addEventListener('click', () => {
+        const t = translations[currentLang];
+        if(!cart.length) { showNotification(t.emptyCartWarning); return; }
+        if(confirm(t.confirmOrder.replace('{{total}}', cart.reduce((s, i) => s + i.price * i.quantity, 0)))) { showNotification(t.orderConfirmed); cart = []; updateCart(); saveCart(); toggleCart(); }
+    });
+    applyDarkMode(); applyLanguage();
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', function(e) { e.preventDefault(); document.querySelector(this.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); }));
+</script>
+</body>
+</html>
